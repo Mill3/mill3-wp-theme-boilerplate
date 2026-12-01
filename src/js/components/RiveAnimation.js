@@ -120,6 +120,7 @@ class RiveAnimation extends EventEmitter2 {
   }
   destroy() {
     this._unbindEvents();
+    super.removeAllListeners();
 
     if( this._rive ) {
       this._rive.off(EventType.Load, this._onLoad);
