@@ -1,5 +1,7 @@
 .rive-animation {
   $self: &;
 
+  --delay: 0ms;
+
   &.--js-cursor { cursor: pointer; }
 }

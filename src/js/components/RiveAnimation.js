@@ -4,6 +4,7 @@ import EventEmitter2 from "eventemitter2";
 //import { Rive, EventType, RiveEventType, Layout, Fit, Alignment } from "@rive-app/canvas";
 import { Rive, EventType, RiveEventType, Layout, Fit, Alignment } from "@rive-app/webgl2";
 import ACF from "@utils/acf";
+import { getCSSDelay } from "@utils/animation";
 import { firefox } from "@utils/browser"; // only when using webgl2
 import { limit } from "@utils/math";
 import { mobile, motion_reduced, touch_device } from "@utils/mobile";
@@ -36,6 +37,7 @@ class RiveAnimation extends EventEmitter2 {
     this.el = el;
 
     this._action = null;
+    this._delay = null;
     this._options = options;
     this._loaded = false;
     this._playedOnce = false;
@@ -89,6 +91,7 @@ class RiveAnimation extends EventEmitter2 {
     this._onLoad = this._onLoad.bind(this);
     this._onResize = this._onResize.bind(this);
     this._onDetectRollover = this._onDetectRollover.bind(this);
+    this._onDelayCompleted = this._onDelayCompleted.bind(this);
 
     if( ACF.is_preview ) this.init();
   }
@@ -117,6 +120,7 @@ class RiveAnimation extends EventEmitter2 {
     this._unbindEvents();
     super.removeAllListeners();
 
+    if( this._delay ) clearTimeout(this._delay);
     if( this._rive ) {
       this._rive.off(EventType.Load, this._onLoad);
       this._rive.off(EventType.RiveEvent, this._onDetectRollover);
@@ -127,6 +131,7 @@ class RiveAnimation extends EventEmitter2 {
     this.el = null;
 
     this._action = null;
+    this._delay = null;
     this._dpr = null;
     this._loaded = null;
     this._options = null;
@@ -142,6 +147,7 @@ class RiveAnimation extends EventEmitter2 {
     this._onLoad = null;
     this._onResize = null;
     this._onDetectRollover = null;
+    this._onDelayCompleted = null;
   }
 
   play() {
@@ -159,10 +165,17 @@ class RiveAnimation extends EventEmitter2 {
     }
 
     if( !motion_reduced ) {
-      this._rive.play(this._stateMachines);
+      // if animation as never been played, calculate initial delay
+      const delay = this._playedOnce ? 0 : getCSSDelay(this.el, '--delay') || 0;
+      
+      // set as played once
       this._playedOnce = true;
+
+      // if delay exists, start timeout
+      // otherwise, start playback immediately
+      if( delay > 0 ) this._delay = setTimeout(this._onDelayCompleted, delay);
+      else this._rive.play(this._stateMachines);
     }
- 
   }
   pause() {
     if( this._action !== ACTION_PLAY ) return;
@@ -206,6 +219,17 @@ class RiveAnimation extends EventEmitter2 {
       case ROLLOVER_EVENT: this.el.classList.add(CURSOR_CLASSNAME); break;
       case ROLLOUT_EVENT: this.el.classList.remove(CURSOR_CLASSNAME); break;
     }
+  }
+  _onDelayCompleted() {
+    // clear timeout for safety
+    if( this._delay ) clearTimeout(this._delay);
+    this._delay = null;
+
+    // if action has changed during timeout, stop here
+    if( this._action !== ACTION_PLAY ) return;
+
+    // start playback
+    this._rive.play(this._stateMachines);
   }
 
   _bindEvents() {
