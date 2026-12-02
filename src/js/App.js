@@ -14,6 +14,7 @@ import windmill from "@core/windmill";
 //import WindmillCutter from "@core/windmill.cutter";
 //import WindmillFluidTypography from "@core/windmill.fluid-typography";
 import WindmillImgLazyload from "@core/windmill.img-lazyload";
+import WindmillVideoLazyload from "@core/windmill.video-lazyload";
 import WindmillPictureColorScheme from "@core/windmill.picture-color-scheme";
 import WindmillPrefetch from "@core/windmill.prefetch";
 // import WindmillRive from "@core/windmill.rive";
@@ -74,6 +75,7 @@ class App {
     //windmill.use( new WindmillButtons() );
     //windmill.use( new WindmillSplitting() );
     windmill.use( new WindmillImgLazyload() );
+    windmill.use( new WindmillVideoLazyload() );
     windmill.use( new WindmillPrefetch() );
 
 

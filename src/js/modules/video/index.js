@@ -64,6 +64,15 @@ export default class {
     this.video = new Video(this.el);
   }
 
+  load() {
+    if( this.el.hasAttribute('loading') && this.el.getAttribute('loading') == 'lazy' ) return;
+    if( this.video.loaded ) return;
+    
+    return new Promise(resolve => {
+      this.video.load();
+      this.video.once('load', resolve);
+    });
+  }
   init() {
     this._bindEvents();
   }

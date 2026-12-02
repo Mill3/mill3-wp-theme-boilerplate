@@ -1,16 +1,21 @@
+import EventEmitter2 from "eventemitter2";
+
 import PowerMode from "@core/power-mode";
 import Breakpoint from "@utils/breakpoint";
 import { firefox } from "@utils/browser";
+import { on, off } from "@utils/listener";
 import PrefersColorScheme, { COLOR_SCHEME_DARK } from "@utils/prefers-color-scheme";
 import Viewport from "@utils/viewport";
 
 const BREAKPOINTS = ["(min-width: 768px)", "(min-width: 1200px)"];
 
-class Video {
+class Video extends EventEmitter2 {
   constructor(el, ignorePowerMode = false) {
+    super();
+
     this.el = el;
 
-    // remove autoplay for Firefox because it browser will start playback of video even if is out of viewport
+    // remove autoplay for Firefox because browser will start playback of video even if is out of viewport
     if( firefox() && this.el.hasAttribute('autoplay') ) {
       this.el.removeAttribute('autoplay');
 
@@ -19,6 +24,7 @@ class Video {
     }
     
     this._action = this.el.paused ? "pause" : "play";
+    this._loaded = false;
     this._src = this.el.dataset.src || this.el.src;
     this._src_mobile = this.el.dataset.srcMobile;
     this._src_tablet = this.el.dataset.srcTablet;
@@ -29,6 +35,7 @@ class Video {
     this._powerModeLow = PowerMode.low && ignorePowerMode === false;
 
     this._onBreakpointChange = this._onBreakpointChange.bind(this);
+    this._onLoadCompleted = this._onLoadCompleted.bind(this);
 
     if( !this._powerModeLow ) {
       // listen to css breakpoints change
@@ -54,12 +61,14 @@ class Video {
   }
   destroy() {
     this._unbindEvents();
+    super.removeAllListeners();
 
     if (this._bp) this._bp.dispose();
 
     this.el = null;
 
     this._action = null;
+    this._loaded = null;
     this._playPromise = null;
     this._src = null;
     this._src_mobile = null;
@@ -72,6 +81,14 @@ class Video {
     this._powerModeLow = null;
 
     this._onBreakpointChange = null;
+    this._onLoadCompleted = null;
+  }
+  load() {
+    // if video element does not exist, skip here
+    if( !this.el ) return;
+
+    // if low power, skip here
+    if (this._powerModeLow) return this._onLoadCompleted();
   }
   play(force = false) {
     // if video element does not exist, skip here
@@ -116,10 +133,18 @@ class Video {
   }
 
   _bindEvents() {
+    on(this.el, 'loadeddata', this._onLoadCompleted);
+    on(this.el, 'error', this._onLoadCompleted);
+    on(this.el, 'canplay', this._onLoadCompleted);
+
     this._bp?.on();
     if( !this._powerModeLow ) PrefersColorScheme.on('change', this._onBreakpointChange);
   }
   _unbindEvents() {
+    off(this.el, 'loadeddata', this._onLoadCompleted);
+    off(this.el, 'error', this._onLoadCompleted);
+    off(this.el, 'canplay', this._onLoadCompleted);
+
     this._bp?.off();
     if( !this._powerModeLow ) PrefersColorScheme.off('change', this._onBreakpointChange);
   }
@@ -150,8 +175,20 @@ class Video {
     if (this._action === "play") this.play(true);
   }
 
+  _onLoadCompleted(event) {
+    off(this.el, 'loadeddata', this._onLoadCompleted);
+    off(this.el, 'error', this._onLoadCompleted);
+    off(this.el, 'canplay', this._onLoadCompleted);
+
+    if( this._loaded ) return;
+    this._loaded = true;
+
+    this.emit("load", this);
+  }
+
 
   // getter - setter
+  get loaded() { return this._loaded; }
   get playing() { return this._action === "play"; }
   get src() {
     // if no other sources exists, return default src
