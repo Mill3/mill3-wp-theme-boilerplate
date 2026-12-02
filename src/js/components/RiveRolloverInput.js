@@ -2,7 +2,7 @@ import RiveAnimation from "@components/RiveAnimation";
 import { on, off } from "@utils/listener";
 
 const DEFAULT_OPTIONS = {
-  inputName: 'Hover',
+  propertyName: 'Hover',
 };
 
 class RiveRolloverInput {
@@ -17,7 +17,8 @@ class RiveRolloverInput {
     this._options = { ...DEFAULT_OPTIONS, ...options };
     this._hover = false;
     this._loaded = false;
-    this._input = null;
+    this._viewModel = null;
+    this._property = null;
     
     this._onAnimationLoad = this._onAnimationLoad.bind(this);
     this._onRollover = this._onRollover.bind(this);
@@ -33,7 +34,8 @@ class RiveRolloverInput {
     this._options = null;
     this._hover = null;
     this._loaded = null;
-    this._input = null;
+    this._viewModel = null;
+    this._property = null;
 
     this._onAnimationLoad = null;
     this._onRollover = null;
@@ -68,28 +70,34 @@ class RiveRolloverInput {
     // update loaded status
     this._loaded = true;
 
-    // get all inputs from RiveAnimation instance
-    const inputs = this.ref.instance.stateMachineInputs(this.ref.stateMachines);
+    // get auto-binded viewModel instance
+    this._viewModel = this.ref.instance.viewModelInstance;
 
-    // search for input
-    if( this._options.inputName ) this._input = inputs.find(input => input.name === this._options.inputName);
+    // if no viewModel is found, stop everything immediately
+    if( !this._viewModel ) {
+      this.stop();
+      return;
+    }
 
-    // if no input is found, stop everything immediately
-    if( !this._input ) {
+    // search for property
+    this._property = this._viewModel.boolean(this._options.propertyName);
+
+    // if property can't be found, stop everything immediately
+    if( !this._property ) {
       this.stop();
       return;
     }
 
     // if currently hovering, set input to true
-    if( this._hover ) this._input.value = true;
+    if( this._hover ) this._property.value = true;
   }
   _onRollover() {
     this._hover = true;
-    if( this._input ) this._input.value = true;
+    if( this._property ) this._property.value = true;
   }
   _onRollout() {
     this._hover = false;
-    if( this._input ) this._input.value = false;
+    if( this._property ) this._property.value = false;
   }
 }
 
