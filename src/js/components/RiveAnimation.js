@@ -44,18 +44,13 @@ class RiveAnimation extends EventEmitter2 {
     this._src_tablet = this.el.dataset.srcTablet;
     this._src_touch = this.el.dataset.srcTouch;
 
-    this._animations = this.el.dataset.animations || false;
     this._stateMachines = this.el.dataset.stateMachines || options.stateMachines;
     this._dpr = this.el.dataset.maxDpr || options.maxDPR;
     this._playback = this.el.dataset.playback || PLAYBACK_DEFAULT;
     this._rive = null;
 
     if( this.el.dataset.artboard ) this._options.artboard = this.el.dataset.artboard;
-    if( this._animations ) {
-      this._animations = this._animations.split(',');
-      this._options.animations = this._animations;
-    }
-    if( this._stateMachines ) this._options.stateMachines = this._stateMachines;
+    if( this._stateMachines ) this._options.stateMachine = this._stateMachines;
 
     // convert dpr to float
     if( this._dpr ) this._dpr = parseFloat(this._dpr);
@@ -141,7 +136,6 @@ class RiveAnimation extends EventEmitter2 {
     this._src_mobile = null;
     this._src_tablet = null;
     this._src_touch = null;
-    this._animations = null;
     this._stateMachines = null;
     this._rive = null;
 
@@ -159,19 +153,13 @@ class RiveAnimation extends EventEmitter2 {
     if( this._playback === PLAYBACK_RESTART_WHEN_VISIBLE && this._playedOnce ) {
       this._rive.reset({
         artboard: this._options.artboard ? this._options.artboard : null,
-        animations: this._animations,
-        stateMachines: this._stateMachines,
+        stateMachine: this._stateMachines,
         autoplay: false,
       });
     }
 
-    let names = [];
-
-    if( this._animations ) names = names.concat(this._animations);
-    if( this._stateMachines ) names.push(this._stateMachines);
-
     if( !motion_reduced ) {
-      this._rive.play(names);
+      this._rive.play(this._stateMachines);
       this._playedOnce = true;
     }
  
@@ -186,11 +174,7 @@ class RiveAnimation extends EventEmitter2 {
     if( this._action === ACTION_PLAY ) return;
     this._action = ACTION_PLAY;
 
-    let names = [];
-    if( this._animations ) names = names.concat(this._animations);
-    if( this._stateMachines ) names.push(this._stateMachines);
-
-    if( this._rive && !motion_reduced ) this._rive.play(names);
+    if( this._rive && !motion_reduced ) this._rive.play(this._stateMachines);
   }
   stop() {
     if( this._action !== ACTION_PLAY ) return;
