@@ -1,8 +1,8 @@
 import EventEmitter2 from "eventemitter2";
 
-//import { Rive, EventType, RiveEventType, Layout, Fit, Alignment } from "@rive-app/canvas-lite";
-//import { Rive, EventType, RiveEventType, Layout, Fit, Alignment } from "@rive-app/canvas";
-import { Rive, EventType, RiveEventType, Layout, Fit, Alignment } from "@rive-app/webgl2";
+//import { Rive, EventType, Layout, Fit, Alignment } from "@rive-app/canvas-lite";
+//import { Rive, EventType, Layout, Fit, Alignment } from "@rive-app/canvas";
+import { Rive, EventType, Layout, Fit, Alignment } from "@rive-app/webgl2";
 import ACF from "@utils/acf";
 import { getCSSDelay } from "@utils/animation";
 import { firefox } from "@utils/browser"; // only when using webgl2
@@ -90,7 +90,7 @@ class RiveAnimation extends EventEmitter2 {
  
     this._onLoad = this._onLoad.bind(this);
     this._onResize = this._onResize.bind(this);
-    this._onDetectRollover = this._onDetectRollover.bind(this);
+    // this._onDetectRollover = this._onDetectRollover.bind(this);
     this._onDelayCompleted = this._onDelayCompleted.bind(this);
 
     if( ACF.is_preview ) this.init();
@@ -112,7 +112,7 @@ class RiveAnimation extends EventEmitter2 {
     this._rive = new Rive( options );
     this._rive.on(EventType.Load, this._onLoad);
 
-    if( this.el.hasAttribute('data-detect-rollover') ) this._rive.on(EventType.RiveEvent, this._onDetectRollover);
+    // if( this.el.hasAttribute('data-detect-rollover') ) this._rive.on(EventType.RiveEvent, this._onDetectRollover);
 
     this._bindEvents();
   }
@@ -123,7 +123,7 @@ class RiveAnimation extends EventEmitter2 {
     if( this._delay ) clearTimeout(this._delay);
     if( this._rive ) {
       this._rive.off(EventType.Load, this._onLoad);
-      this._rive.off(EventType.RiveEvent, this._onDetectRollover);
+      // this._rive.off(EventType.RiveEvent, this._onDetectRollover);
       this._rive.cleanup();
     }
     if( this.el ) this.el.classList.remove(CURSOR_CLASSNAME);
@@ -146,7 +146,7 @@ class RiveAnimation extends EventEmitter2 {
 
     this._onLoad = null;
     this._onResize = null;
-    this._onDetectRollover = null;
+    // this._onDetectRollover = null;
     this._onDelayCompleted = null;
   }
 
@@ -211,15 +211,15 @@ class RiveAnimation extends EventEmitter2 {
   _onResize(){
     if( this._rive ) this._rive.resizeDrawingSurfaceToCanvas(this._dpr);
   }
-  _onDetectRollover(event) {
-    const { type, name } = event.data;
-    if( type !== RiveEventType.General ) return;
+  // _onDetectRollover(event) {
+  //   const { type, name } = event.data;
+  //   if( type !== RiveEventType.General ) return;
 
-    switch( name ) {
-      case ROLLOVER_EVENT: this.el.classList.add(CURSOR_CLASSNAME); break;
-      case ROLLOUT_EVENT: this.el.classList.remove(CURSOR_CLASSNAME); break;
-    }
-  }
+  //   switch( name ) {
+  //     case ROLLOVER_EVENT: this.el.classList.add(CURSOR_CLASSNAME); break;
+  //     case ROLLOUT_EVENT: this.el.classList.remove(CURSOR_CLASSNAME); break;
+  //   }
+  // }
   _onDelayCompleted() {
     // clear timeout for safety
     if( this._delay ) clearTimeout(this._delay);
