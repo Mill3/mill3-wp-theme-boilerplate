@@ -79,6 +79,12 @@
   {% set size = size|default('small') %}
   {% set sizes = sizes|default(null) %}
   {% set lazyload = lazyload ?? true %}
+  {% set priority = priority|default(null) %}
+
+  {# validate priority #}
+  {% if priority and priority not in ['high', 'low', 'auto'] %}
+    {% set priority = null %}
+  {% endif %}
 
   <picture class="{{ classname }}" {{ attributes|join(' ') }}>
     {% for src in srcs|reverse %}
@@ -131,6 +137,7 @@
       {% if support_srcset %}srcset="{{ base_src.srcset }}"{% endif %}
       {% if support_srcset and src_sizes %}sizes="{{ src_sizes }}"{% endif %}
       {% if lazyload %}loading="lazy"{% endif %}
+      {% if priority %}fetchpriority="{{ priority }}"{% endif %}
       class="{{ img_classname }}"
       {{ img_attributes|join(' ') }}
     >
