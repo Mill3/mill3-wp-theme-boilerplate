@@ -89,6 +89,9 @@ class Video extends EventEmitter2 {
 
     // if low power, skip here
     if (this._powerModeLow) return this._onLoadCompleted();
+
+    // start loading
+    this.el.load();
   }
   play(force = false) {
     // if video element does not exist, skip here

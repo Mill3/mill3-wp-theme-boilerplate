@@ -13,13 +13,14 @@
 {% set src_tablet_dark = src_tablet_dark|default(null) %}
 {% set lazyload = lazyload ?? true %}
 {% set muted = muted ?? true %}
-{% set autoplay = autoplay ?? true %}
+{% set autoplay = autoplay ?? false %}
 {% set preload = preload ?? 'metadata' %}
 {% set loop = loop ?? true %}
 {% set playsInline = playsInline ?? true %}
 {% set disableRemotePlayback = disableRemotePlayback ?? true %}
 {% set playOnEnter = playOnEnter ?? false %}
 {% set pauseOnExit = pauseOnExit ?? true %}
+{% set high_priority = high_priority ?? false %}
 
 {% if playOnEnter or pauseOnExit %}
   {% set attributes = attributes|merge(['data-scroll', 'data-scroll-call="video"']) %}
@@ -44,12 +45,12 @@
 
 <video
   class="w-100 {{ classname }}"
-  {% if not module or is_preview %}src="{{ src.url }}"{% endif %}
+  {% if not module or is_preview or high_priority %}src="{{ (src_mobile|default(src_tablet)|default(src)).url }}"{% endif %}
   {% if src and src.width %}width="{{ src.width }}"{% endif %}
   {% if src and src.height %}height="{{ src.height }}"{% endif %}
   {% if lazyload %}loading="lazy"{% endif %}
   {% if muted %}muted{% endif %}
-  {% if autoplay %}autoplay{% else %}preload="{{ preload }}"{% endif %}
+  {% if autoplay or is_preview %}autoplay{% else %}preload="{{ preload }}"{% endif %}
   {% if loop %}loop{% endif %}
   {% if playsInline %}playsInline{% endif %}
   {% if disableRemotePlayback %}disableRemotePlayback{% endif %}
