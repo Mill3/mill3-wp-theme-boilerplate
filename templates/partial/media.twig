@@ -82,6 +82,7 @@
 {% set tagname = tagname|default('figure') %}
 
 {% set set_box_aspect_ratio = set_box_aspect_ratio ?? true %}
+{% set high_priority = high_priority ?? false %}
 {% set lazyload = lazyload ?? true %}
 {% set lazyload_target = lazyload_target|default(null) %}
 {% set scroll_target = scroll_target|default(null) %}
@@ -106,6 +107,7 @@
 
 {% set default_img_options = {
   lazyload: lazyload,
+  priority: high_priority ? 'high' : null,
 } %}
 
 {% set default_rive_options = {
@@ -123,6 +125,7 @@
   lazyload: lazyload,
   playOnEnter: playOnEnter,
   pauseOnExit: pauseOnExit,
+  high_priority: high_priority,
 } %}
 
 {# validate that file and mobile are from same type #}
