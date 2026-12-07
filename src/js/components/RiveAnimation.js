@@ -24,8 +24,6 @@ const DEFAULT_OPTIONS = {
 };
 const MIN_DEVICE_PIXEL_RATIO = 1;
 const MAX_DEVICE_PIXEL_RATIO = 2;
-const ROLLOVER_EVENT = 'Rollover';
-const ROLLOUT_EVENT = 'Rollout';
 const CURSOR_CLASSNAME = '--js-cursor';
 const PLAYBACK_DEFAULT = 0;
 const PLAYBACK_RESTART_WHEN_VISIBLE = 1;
