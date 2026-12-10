@@ -20,11 +20,8 @@
         animation: AccordionArrowUpEnter 450ms 300ms easings.$easeOutCubic both;
       }
 
-      #{$self}__content {
-        opacity: 0;
-      }
-      &.--js-open {
-        #{$self}__content {
+      @include mq.motionNoPref {
+        &::details-content {
           animation: AccordionContentOpen 650ms 25ms linear both;
         }
       }
