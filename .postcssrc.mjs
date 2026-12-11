@@ -22,7 +22,8 @@ const PLUGINS = [
       'trigonometric-functions': false,
       'is-pseudo-class': false,
       'not-pseudo-class': false,
-      'cascade-layers': false
+      'cascade-layers': false,
+      'double-position-gradients': false
     }
   })
 ]
