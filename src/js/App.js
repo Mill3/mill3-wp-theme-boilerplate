@@ -13,6 +13,7 @@ import windmill from "@core/windmill";
 //import WindmillButtons from "@core/windmill.buttons";
 //import WindmillCutter from "@core/windmill.cutter";
 //import WindmillFluidTypography from "@core/windmill.fluid-typography";
+import WindmillFonts from "@core/windmill.fonts";
 import WindmillImgLazyload from "@core/windmill.img-lazyload";
 import WindmillVideoLazyload from "@core/windmill.video-lazyload";
 import WindmillPictureColorScheme from "@core/windmill.picture-color-scheme";
@@ -65,6 +66,7 @@ class App {
     getHTML().style.setProperty('--vw-scrollbar-width', `${vwScrollbarWidth()}px`);
 
     // install Windmill's plugins
+    windmill.use( new WindmillFonts() );
     // windmill.use( new WindmillRive() );
     windmill.use( new WindmillPictureColorScheme() );
     //windmill.use( new WindmillFluidTypography() );

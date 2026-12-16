@@ -620,7 +620,10 @@ class Windmill {
     
     // add new content in DOM
     if( this._wrapper && this._data.next.container ) this._wrapper.appendChild(this._data.next.container);
-    
+
+    // force style & layout: font loads of the new content start now, before 'added' listeners (see @core/windmill.fonts)
+    if( this._wrapper ) void this._wrapper.offsetHeight;
+
     // scroll to top
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
