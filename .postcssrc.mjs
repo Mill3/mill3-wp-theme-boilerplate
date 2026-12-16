@@ -1,4 +1,4 @@
-import purgeCSSPlugin from '@fullhuman/postcss-purgecss';
+import { purgeCSSPlugin } from '@fullhuman/postcss-purgecss';
 import postcssPresetEnv from 'postcss-preset-env';
 import cssnano from 'cssnano';
 
@@ -66,7 +66,9 @@ if( !DEV ) {
           /^bg-gray-/,
           /^gray-/,
           /^--/,
-          /^:is/,
+          // pseudo-classes (:is, :hover, :nth-child...): PurgeCSS can't find them in content,
+          // so pseudo-only selectors inside :is()/:where() would be stripped without this
+          /^:/,
           /^hsfc/,
           /~hs-/,
           // add more here if needed
