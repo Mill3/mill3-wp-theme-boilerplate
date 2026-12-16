@@ -25,6 +25,7 @@ html.--js-scrollbar-hidden {
   overflow: hidden;
 
   &.--js-scrollbar-gutter-reset {
+    --container-side-offset: max(0px, (100vw - var(--scrollbar-width, 0px) - var(--container-max-width) - var(--container-fluid-margin) * 2) / 2);
     --default-column-width: calc(( 100vw - var(--scrollbar-width) - ( var(--container-fluid-margin) * 2 ) - ( ( var(--default-column-count) - 1 ) * var(--default-column-gap) ) ) / var(--default-column-count) );
 
     scrollbar-gutter: unset;

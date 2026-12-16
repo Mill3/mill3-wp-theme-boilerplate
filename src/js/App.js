@@ -24,7 +24,7 @@ import WindmillScroll from "@core/windmill.scroll";
 import WindmillChunks from "@core/windmill.chunks";
 // import WindmillWebpackChunks from "@core/windmill.webpack-chunks";
 // import WindmillDomController from "@core/windmill.dom-controller";
-import scrollbarWidth from "@core/scrollbar-width";
+import { scrollbarWidth, vwScrollbarWidth } from "@core/scrollbar-width";
 import { chrome, edge, firefox, safari, ios, iphone, ipad, android } from "@utils/browser";
 import { getHTML, getBody } from "@utils/dom";
 import "@utils/prefers-color-scheme";
@@ -62,6 +62,7 @@ class App {
 
     // set scrollbar's width
     getHTML().style.setProperty('--scrollbar-width', `${scrollbarWidth()}px`);
+    getHTML().style.setProperty('--vw-scrollbar-width', `${vwScrollbarWidth()}px`);
 
     // install Windmill's plugins
     // windmill.use( new WindmillRive() );
