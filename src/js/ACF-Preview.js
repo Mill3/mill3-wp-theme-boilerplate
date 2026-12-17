@@ -5,13 +5,13 @@
 const module_chunks = import.meta.glob('./modules/**/index.js');
 
 import domready from "domready";
-import EventEmitter2 from "eventemitter2";
 
+import Emitter from "@utils/emitter";
 import ACF from '@utils/acf';
 
 domready(() => {
   const parent = window.parent;
-  const EMITTER = new EventEmitter2({ wildcard: true });
+  const EMITTER = new Emitter();
   const chunks = new Map();
   const modules = [];
   const mobile = /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);

@@ -1,14 +1,13 @@
-import EventEmitter2 from "eventemitter2";
-
 import { $, $$ } from "@utils/dom";
+import Emitter from "@utils/emitter";
 import { on, off } from "@utils/listener";
 
-class TabList extends EventEmitter2 {
+class TabList extends Emitter {
   constructor(el) {
     super();
 
     this.el = el;
-    this.buttons = [ ...$$('[role*="tab"]', this.el) ];
+    this.buttons = [ ...$$('[role="tab"]', this.el) ];
 
     this._selectedItem = null;
     this._value = null;
@@ -35,6 +34,8 @@ class TabList extends EventEmitter2 {
     this._value = null;
 
     this._onClick = null;
+
+    super.destroy();
   }
 
   _bindEvents() {

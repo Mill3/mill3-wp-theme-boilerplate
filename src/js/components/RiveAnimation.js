@@ -1,11 +1,10 @@
-import EventEmitter2 from "eventemitter2";
-
 //import { Rive, EventType, Layout, Fit, Alignment } from "@rive-app/canvas-lite";
 //import { Rive, EventType, Layout, Fit, Alignment } from "@rive-app/canvas";
 import { Rive, EventType, Layout, Fit, Alignment } from "@rive-app/webgl2";
 import ACF from "@utils/acf";
 import { getCSSDelay } from "@utils/animation";
 import { firefox } from "@utils/browser"; // only when using webgl2
+import Emitter from "@utils/emitter";
 import { limit } from "@utils/math";
 import { mobile, motion_reduced, touch_device } from "@utils/mobile";
 import Viewport from "@utils/viewport";
@@ -28,7 +27,7 @@ const CURSOR_CLASSNAME = '--js-cursor';
 const PLAYBACK_DEFAULT = 0;
 const PLAYBACK_RESTART_WHEN_VISIBLE = 1;
 
-class RiveAnimation extends EventEmitter2 {
+class RiveAnimation extends Emitter {
   constructor(el, options = {}) {
     super();
 
@@ -116,7 +115,6 @@ class RiveAnimation extends EventEmitter2 {
   }
   destroy() {
     this._unbindEvents();
-    super.removeAllListeners();
 
     if( this._delay ) clearTimeout(this._delay);
     if( this._rive ) {
@@ -146,6 +144,8 @@ class RiveAnimation extends EventEmitter2 {
     this._onResize = null;
     // this._onDetectRollover = null;
     this._onDelayCompleted = null;
+
+    super.destroy();
   }
 
   play() {

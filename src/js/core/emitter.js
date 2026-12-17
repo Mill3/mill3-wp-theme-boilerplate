@@ -1,6 +1,6 @@
-import EventEmitter2 from "eventemitter2";
+import Emitter from "@utils/emitter";
 
-const MILL3_EMITTER = new EventEmitter2({ wildcard: true });
+const MILL3_EMITTER = new Emitter();
 
 // attach to window global thios Emitter
 window._emitter = MILL3_EMITTER;

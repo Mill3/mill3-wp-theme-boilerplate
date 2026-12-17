@@ -1,8 +1,7 @@
-import EventEmitter2 from "eventemitter2";
-
+import Emitter from "@utils/emitter";
 import { on, off } from "@utils/listener";
 
-class Accordion extends EventEmitter2 {
+class Accordion extends Emitter {
   constructor(el, closeOnTapOut = false) {
     super();
 
@@ -30,6 +29,8 @@ class Accordion extends EventEmitter2 {
 
     this._onToggle = null;
     this._onClickOutside = null;
+
+    super.destroy();
   }
   open(silent = false) {
     // if accordion is already opened, stop here

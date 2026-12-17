@@ -1,8 +1,7 @@
-import EventEmitter2 from "eventemitter2";
-
 import { DIRECTION_DOWN, DIRECTION_UP } from "@scroll/constants";
 import { firefox } from "@utils/browser";
 import { getBody } from "@utils/dom";
+import Emitter from "@utils/emitter";
 import { on, off } from "@utils/listener";
 import { lerp2, limit } from "@utils/math";
 import { motion_reduced } from "@utils/mobile";
@@ -17,7 +16,7 @@ const DEFAULT_OPTIONS = {
   watchResize: true,
 };
 
-class SmoothScroller extends EventEmitter2 {
+class SmoothScroller extends Emitter {
   constructor(el, options = DEFAULT_OPTIONS) {
     super();
 
@@ -71,6 +70,8 @@ class SmoothScroller extends EventEmitter2 {
     this._onScroll = null;
     this._onWheel = null;
     this._onMouseWheel = null;
+
+    super.destroy();
   }
   start() {
     if( this._data.started ) return;

@@ -1,4 +1,4 @@
-import EventEmitter from 'eventemitter2';
+import Emitter from "@utils/emitter";
 
 import { $$ } from './dom';
 import { on, off } from './listener';
@@ -7,7 +7,7 @@ const DEFAULT_OPTIONS = {
   debug: false,
 }
 
-class VideosLoaded extends EventEmitter {
+class VideosLoaded extends Emitter {
   constructor(el, options = {}, onAlways = null) {
     super();
 
@@ -76,7 +76,7 @@ class VideosLoaded extends EventEmitter {
   }
 }
 
-class LoadingVideo extends EventEmitter {
+class LoadingVideo extends Emitter {
   constructor(el) {
     super();
 

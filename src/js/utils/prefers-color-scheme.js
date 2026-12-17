@@ -1,13 +1,12 @@
-import EventEmitter2 from "eventemitter2";
-
 import ACF from "@utils/acf";
 import { getHTML } from "@utils/dom";
+import Emitter from "@utils/emitter";
 
 export const COLOR_SCHEME_DARK = 'dark';
 export const COLOR_SCHEME_LIGHT = 'light';
 export const COLOR_SCHEME_STORAGE = 'PREFERS_COLOR_SCHEME';
 
-class PrefersColorScheme extends EventEmitter2 {
+class PrefersColorScheme extends Emitter {
   constructor() {
     super();
 

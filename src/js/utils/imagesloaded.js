@@ -1,6 +1,5 @@
-import EventEmitter2 from "eventemitter2";
-
 import { $$ } from "./dom";
+import Emitter from "./emitter";
 import { isArray, isNodeList } from "./is";
 import { on, off } from "./listener";
 
@@ -14,7 +13,7 @@ const ELEMENT_NODE_TYPES = {
 };
 
 
-class ImagesLoaded extends EventEmitter2 {
+class ImagesLoaded extends Emitter {
   /**
    * @param {Array, Element, NodeList, String} elem
    * @param {Object or Function} options - if function, use as callback
@@ -59,6 +58,8 @@ class ImagesLoaded extends EventEmitter2 {
     this.images = null;
     this.progressedCount = null;
     this.elements = null;
+
+    super.destroy();
   }
 
   getImages() {
@@ -137,7 +138,7 @@ class ImagesLoaded extends EventEmitter2 {
 
 
 
-class LoadingImage extends EventEmitter2 {
+class LoadingImage extends Emitter {
   constructor(img) {
     super();
 
@@ -156,6 +157,8 @@ class LoadingImage extends EventEmitter2 {
 
     this._onLoad = null;
     this._onError = null;
+
+    super.destroy();
   }
   check() {
     this._bindEvents();

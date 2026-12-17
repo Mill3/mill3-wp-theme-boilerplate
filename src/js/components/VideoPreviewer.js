@@ -1,13 +1,12 @@
-import EventEmitter2 from "eventemitter2";
-
 import Video from '@components/Video';
 import { $, $$ } from '@utils/dom';
+import Emitter from "@utils/emitter";
 import { on, off } from '@utils/listener';
 
 const PLAYING_CLASSNAME = '--js-playing';
 const UNMUTED_CLASSNAME = '--js-unmuted';
 
-class VideoPreviewer extends EventEmitter2 {
+class VideoPreviewer extends Emitter {
   constructor(el) {
     super();
 
@@ -54,6 +53,8 @@ class VideoPreviewer extends EventEmitter2 {
     this._onControlsClick = null;
     this._onAudioClick = null;
     this._onClick = null;
+
+    super.destroy();
   }
 
   play(silent = false) {

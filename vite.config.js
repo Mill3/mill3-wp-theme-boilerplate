@@ -94,6 +94,7 @@ const bundle_files = [
   "utils/dom",
   //"utils/drag",
   "utils/easings",
+  "utils/emitter",
   //"utils/facebook-sdk",
   //"utils/force-repeaint",
   "utils/gform",

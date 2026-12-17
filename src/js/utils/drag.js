@@ -32,9 +32,8 @@ textSelectClassname (String) : Name of the class to add to <body> when drag is a
 
 */
 
-import EventEmitter2 from "eventemitter2";
-
 import { getBody } from "./dom";
+import Emitter from "./emitter";
 import { on, off } from "./listener";
 
 const DEFAULT_OPTIONS = {
@@ -46,7 +45,7 @@ const DEFAULT_OPTIONS = {
   textSelectClassname: '--js-disable-text-select',
 };
 
-class Drag extends EventEmitter2 {
+class Drag extends Emitter {
   constructor(el, options = {}) {
     super();
     
@@ -73,6 +72,8 @@ class Drag extends EventEmitter2 {
     this._onPointerDown = null;
     this._onPointerMove = null;
     this._onPointerUp = null;
+
+    super.destroy();
   }
   start() {
     on(this.el, 'pointerdown', this._onPointerDown);

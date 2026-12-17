@@ -1,7 +1,6 @@
 /* eslint-disable no-undef */
-import EventEmitter2 from "eventemitter2";
-
 import { $, $$ } from "@utils/dom";
+import Emitter from "@utils/emitter";
 import { getFormId } from "@utils/gform";
 import { on, off } from "@utils/listener";
 
@@ -9,7 +8,7 @@ const CLASSNAME = "--filled";
 const SUBMIT_SELECTOR = ".gsubmit";
 const SUBMITING_CLASSNAME = "--submitting";
 
-class GForm extends EventEmitter2 {
+class GForm extends Emitter {
   constructor(el) {
     super();
 
@@ -58,6 +57,8 @@ class GForm extends EventEmitter2 {
     this._onResize = null;
     this._onConfirmation = null;
     this._onConditionalLogic = null;
+
+    super.destroy();
   }
 
   reset() {
@@ -128,7 +129,7 @@ const SELECT_SELECTOR = "select";
 const FILE_UPLOAD_SELECTOR = 'input[type="file"]';
 const POST_TITLE_SELECTOR = 'input[type="hidden"][data-gform-post-title-input]';
 
-class GFormField extends EventEmitter2 {
+class GFormField extends Emitter {
   constructor(el) {
     super();
 
@@ -179,6 +180,8 @@ class GFormField extends EventEmitter2 {
     this._onInputFocus = null;
     this._onInputBlur = null;
     this._onInputResize = null;
+
+    super.destroy();
   }
   refresh() {
     if( !this.input ) return;
@@ -236,7 +239,7 @@ class GFormField extends EventEmitter2 {
 
 }
 
-class GFieldInput extends EventEmitter2 {
+class GFieldInput extends Emitter {
   constructor(el) {
     super();
 
@@ -258,6 +261,8 @@ class GFieldInput extends EventEmitter2 {
 
     this._onFocus = null;
     this._onBlur = null;
+
+    super.destroy();
   }
 
   _bindEvents() {
@@ -391,7 +396,7 @@ class GFieldFileUpload extends GFieldInput {
   get value() { return this._value; }
 }
 
-class GFieldPostTitle extends EventEmitter2 {
+class GFieldPostTitle extends Emitter {
   constructor(el) {
     super();
 
@@ -403,6 +408,8 @@ class GFieldPostTitle extends EventEmitter2 {
   init() {}
   destroy() {
     this.el = null;
+
+    super.destroy();
   }
   update(value) {
     this.el.value = value;

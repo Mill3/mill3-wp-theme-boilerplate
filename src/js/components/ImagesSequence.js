@@ -59,9 +59,8 @@
  * });
  * 
  */
-import EventEmitter2 from "eventemitter2";
-
 import { rect } from "@utils/dom";
+import Emitter from "@utils/emitter";
 import { requestInterval } from "@utils/interval";
 import { isNumber, isString } from "@utils/is";
 import { on, off } from "@utils/listener";
@@ -83,7 +82,7 @@ const DEFAULT_OPTIONS = {
   canvas: null,
 };
 
-class ImagesSequence extends EventEmitter2 {
+class ImagesSequence extends Emitter {
   constructor(options = DEFAULT_OPTIONS) {
     super();
     
@@ -208,6 +207,8 @@ class ImagesSequence extends EventEmitter2 {
     
     this._onLoadProgress = null;
     this._onInterval = null;
+
+    super.destroy();
   }
   resize() {
     // if canvas is in DOM, use his boundingClientsRect, otherwise use Viewport
@@ -336,7 +337,7 @@ class ImagesSequence extends EventEmitter2 {
 };
 
 
-class Frame extends EventEmitter2 {
+class Frame extends Emitter {
   constructor(id, src, priority = 0) {
     super();
 
@@ -369,6 +370,8 @@ class Frame extends EventEmitter2 {
 
     this._onLoad = null;
     this._onError = null;
+
+    super.destroy();
   }
 
   _bindEvents() {
