@@ -4,12 +4,12 @@ import Scroll from "@scroll/scroll";
 import ScrollDirection from "@scroll/scroll-direction";
 import ScrollIO from "@scroll/scroll-io";
 import ScrollMinimum from "@scroll/scroll-minimum";
-import ScrollParallax from "@scroll/scroll-parallax";
+//import ScrollParallax from "@scroll/scroll-parallax";
 //import ScrollTimeline from "@scroll/scroll-timeline";
 import ScrollTo from "@scroll/scroll-to";
 //import ScrollWebGL from "@scroll/scroll-webgl";
 import { getHTML } from "@utils/dom";
-import { mobile } from "@utils/mobile";
+//import { mobile } from "@utils/mobile";
 import RAF, { WINDMILL_SCROLL } from "@utils/raf";
 import ResizeOrientation, { MILL3_SCROLL_PRIORITY } from "@utils/resize";
 
@@ -80,7 +80,7 @@ export class WindmillScroll {
     this.direction = new ScrollDirection(this.scroll);
     this.io = new ScrollIO(this.scroll);
     this.minimum = new ScrollMinimum(this.scroll);
-    if( !mobile ) this.parallax = new ScrollParallax(this.scroll);
+    //if( !mobile ) this.parallax = new ScrollParallax(this.scroll);
     //this.timeline = new ScrollTimeline(this.scroll);
     this.to = new ScrollTo(this.scroll);
     //if( !mobile ) this.webgl = new ScrollWebGL(this.scroll);
@@ -92,7 +92,7 @@ export class WindmillScroll {
     }
 
     this.scroll.raf(delta);
-    this.parallax?.raf(delta);
+    //this.parallax?.raf(delta);
     //this.timeline?.raf();
     //this.webgl?.raf(delta);
   }
@@ -101,7 +101,7 @@ export class WindmillScroll {
 
     this.scroll?.resize();
     this.io?.resize();
-    this.parallax?.resize();
+    //this.parallax?.resize();
     //this.webgl?.resize();
   }
 
@@ -109,7 +109,7 @@ export class WindmillScroll {
     this.scroll?.init();
     //this.webgl?.init();
     this.io?.init();
-    this.parallax?.init();
+    //this.parallax?.init();
 
     this._startModules();
     this._bindEvents();
@@ -125,7 +125,7 @@ export class WindmillScroll {
     this.scroll?.resize();
     //this.webgl?.resize();
     this.io?.resize();
-    this.parallax?.resize();
+    //this.parallax?.resize();
   }
 
   _onAsyncPageAdded() {
@@ -139,7 +139,7 @@ export class WindmillScroll {
     this.scroll?.init();
     //this.webgl?.init(next.container);
     this.io?.init(next.container);
-    this.parallax?.init(next.container);
+    //this.parallax?.init(next.container);
     this.io?.start();
   }
   _onAsyncPageEntered() {
@@ -151,7 +151,7 @@ export class WindmillScroll {
   _onSyncPageEnter({ next }) {
     this.scroll?.init();
     this.io?.init(next.container);
-    this.parallax?.init(next.container);
+    //this.parallax?.init(next.container);
     //this.webgl?.init();
 
     this._startModules();
@@ -181,7 +181,7 @@ export class WindmillScroll {
     this.scroll?.resize();
     //this.webgl?.update();
     this.io?.update();
-    this.parallax?.update();
+    //this.parallax?.update();
 
     // trigger event that scroll update is completed
     EMITTER.emit("SiteScroll.after-update", this.scroll);
@@ -216,7 +216,7 @@ export class WindmillScroll {
 
     this.direction?.start();
     this.io?.start();
-    this.parallax?.start();
+    //this.parallax?.start();
     this.minimum?.start();
     //this.timeline?.start();
     this.to?.start();
@@ -229,7 +229,7 @@ export class WindmillScroll {
     this.scroll?.stop();
     this.direction?.stop();
     this.io?.stop();
-    this.parallax?.stop();
+    //this.parallax?.stop();
     this.minimum?.stop();
     //this.timeline?.stop();
     this.to?.stop();
@@ -242,7 +242,7 @@ export class WindmillScroll {
     
     this.scroll?.reset();
     this.io?.reset();
-    this.parallax?.reset();
+    //this.parallax?.reset();
     this.minimum?.reset();
     //this.timeline?.reset();
     //this.webgl?.reset();

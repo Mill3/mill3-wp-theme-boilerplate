@@ -13,10 +13,9 @@ info@mill3.studio
 * webpback
 * swc
 * autoprefixer
-* animejs
 * splittingjs
 * blossom-carousel
-* lottie
+* rive
 * cssnano
 * postcss
 * sass

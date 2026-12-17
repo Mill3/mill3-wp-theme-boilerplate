@@ -1,4 +1,3 @@
-import anime from "animejs";
 import { default as Consent, CONSENT_DENIED, CONSENT_GRANTED, CONSENT_PENDING } from "@core/gdpr";
 import { $, $$, rect } from "@utils/dom";
 import { on, off } from "@utils/listener";
@@ -21,7 +20,6 @@ class GDPR {
     this.userId = $(".gdpr__userId", this.el);
     this.accordionBtn = $(".gdpr__accordion__btn", this.el);
     this.accordionPanel = $(".gdpr__accordion__panel", this.el);
-    this.wraps = [this.homeWrap, this.optionsWrap];
     this.accordion =
     this.accordionBtn && this.accordionPanel ? new Accordion(this.accordionBtn, this.accordionPanel) : null;
     this.toggleBtns = null;
@@ -212,45 +210,20 @@ class GDPR {
     this._expanded = false;
     this._setHeight(true);
   }
+  // height & slide transitions are handled in CSS (see scss/ui/_gdpr.scss)
   _setHeight(animate = false) {
-    const timeline = anime.timeline();
-    let currentWrap = null;
+    const { height } = rect(this._expanded ? this.optionsWrap : this.homeWrap);
 
-    if (!this._expanded) currentWrap = this.wraps[0];
-    else currentWrap = this.wraps[1];
+    // accordion events pass a non-boolean argument: treat it as an instant resize
+    const instant = !animate || typeof animate != "boolean";
 
-    const { height } = rect(currentWrap);
+    if (instant) this.container.style.transition = "none";
+    this.container.style.height = `${height}px`;
 
-    if (!animate || typeof animate != "boolean") return (this.container.style.height = `${height}px`);
-
-    if (this._expanded) {
-      timeline
-        .add({
-          targets: this.container,
-          height: height,
-          easing: `easeOutCubic`,
-          duration: 350
-        })
-        .add({
-          targets: this.wraps,
-          translateX: [0, `-100%`],
-          easing: `easeOutCubic`,
-          duration: 250
-        });
-    } else {
-      timeline
-        .add({
-          targets: this.wraps,
-          translateX: [`-100%`, 0],
-          easing: `easeOutCubic`,
-          duration: 250
-        })
-        .add({
-          targets: this.container,
-          height: height,
-          easing: `easeOutCubic`,
-          duration: 350
-        });
+    if (instant) {
+      // flush style so the next height change transitions again
+      this.container.offsetHeight;
+      this.container.style.removeProperty("transition");
     }
   }
 }

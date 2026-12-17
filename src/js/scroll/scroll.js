@@ -1,9 +1,8 @@
-import anime from "animejs";
-
 import EMITTER from "@core/emitter";
 import { DIRECTION_DOWN, DIRECTION_UP, SCROLL_TO_OPTIONS } from "@scroll/constants";
 import { firefox } from "@utils/browser";
 import { $, $$, getHTML, getBody, rect } from "@utils/dom";
+import EASINGS from "@utils/easings";
 import { isCSSSelectorValid } from "@utils/is";
 import { on, off } from "@utils/listener";
 import { lerp2, limit } from "@utils/math";
@@ -75,6 +74,9 @@ class Scroll {
     }
   }
   raf(delta = 1) {
+    // duration based scrollTo runs even when scroll is stopped (same as before with animejs)
+    this._updateScrollToTween();
+
     if( !this._data.started || !this._data.isMouseWheeling ) return;
 
     // lerp mouseWheel
@@ -165,15 +167,15 @@ class Scroll {
     // trigger scrollTo
     if( duration ) {
       if( !this._data.scrollTo ) this._data.scrollTo = {};
-      this._data.scrollTo.y = this._data.scroll;
 
-      anime({
-        targets: this._data.scrollTo,
-        y: offset,
-        duration: duration,
-        easing: options.easing,
-        update: () => { window.scrollTo({ top: this._data.scrollTo.y, behavior: 'auto' }); }
-      });
+      // tween is played by raf(), easing is a name from utils/easings or a (t, b, c, d) function
+      this._data.scrollTo.tween = {
+        from: this._data.scroll,
+        distance: offset - this._data.scroll,
+        start: performance.now(),
+        duration,
+        easing: typeof options.easing === 'function' ? options.easing : (EASINGS[options.easing] ?? ((t, b, c, d) => b + c * t / d)),
+      };
     } else {
       window.scrollTo({
         top: offset,
@@ -363,10 +365,20 @@ class Scroll {
       this._data.lastScroll = this._data.scroll;
     }
   }
+  _updateScrollToTween() {
+    const tween = this._data.scrollTo?.tween;
+    if( !tween ) return;
+
+    const elapsed = Math.min(performance.now() - tween.start, tween.duration);
+
+    // last frame: keep scrollTo data (callback is still resolved by _onScroll), only drop the tween
+    if( elapsed === tween.duration ) this._data.scrollTo.tween = null;
+
+    window.scrollTo({ top: tween.easing(elapsed, tween.from, tween.distance, tween.duration), behavior: 'auto' });
+  }
   _stopScrollTo(canceled = true) {
     let cancelCallback = this._data.scrollTo ? this._data.scrollTo.cancel : false;
 
-    if( this._data.scrollTo ) anime.remove(this._data.scrollTo);
     this._data.scrollTo = null;
 
     if( canceled && cancelCallback ) cancelCallback();

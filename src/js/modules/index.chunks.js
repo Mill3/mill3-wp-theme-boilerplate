@@ -1,8 +1,6 @@
 export default [
   //"modules/accordions",
   //"modules/filtered-posts-list",
-  //"modules/google-map",
-  //"modules/lottie",
   //"modules/newsletter",
   //"modules/pb-row-medias",
   //"modules/pb-row-oembed",
@@ -14,5 +12,5 @@ export default [
   //"modules/sharing",
   //"modules/svg-path-length",
   //"modules/text-ticker",
-  // "modules/video"
+  //"modules/video"
 ];

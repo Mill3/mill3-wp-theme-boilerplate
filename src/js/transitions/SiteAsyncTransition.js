@@ -1,3 +1,4 @@
+// Requires animejs v3 (removed from package.json, API differs in v4): npm i animejs@3.2.2
 import anime from "animejs";
 
 import { $$, getBody, getHTML } from "@utils/dom";

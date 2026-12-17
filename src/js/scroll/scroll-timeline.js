@@ -1,6 +1,8 @@
 /**
 * SCROLL TIMELINE
 *
+* Requires animejs v3 (removed from package.json, API differs in v4): npm i animejs@3.2.2
+*
 ***************
 * How to use: *
 ***************

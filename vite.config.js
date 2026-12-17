@@ -86,7 +86,6 @@ const bundle_files = [
 
   "utils/acf",
   //"utils/animation",
-  //"utils/anime",
   "utils/array",
   "utils/breakpoint",
   "utils/browser",

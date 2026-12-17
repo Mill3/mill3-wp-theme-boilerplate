@@ -52,12 +52,9 @@
     "@rive-app/webgl2": "2.55.1",
     "@sentry/browser": "10.22.0",
     "@vimeo/player": "2.23.0",
-    "animejs": "3.2.2",
     "domready": "1.0.8",
     "eventemitter2": "6.4.9",
     "js-cookie": "3.0.8",
-    "load-google-maps-api": "2.0.2",
-    "lottie-web": "5.10.1",
     "splitting": "1.1.0"
   }
 }

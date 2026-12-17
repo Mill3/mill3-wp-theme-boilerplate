@@ -289,11 +289,3 @@ add_filter('acp/storage/file/directory', function() {
 
 // Remove WP Admin Bar in frontend
 add_filter( 'show_admin_bar', '__return_false' );
-
-/**
- * Enable extra allowed mime types
- */
-add_filter('upload_mimes', function($mimes) {
-    $mimes['json'] = 'application/json';
-    return $mimes;
-});
