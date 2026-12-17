@@ -46,7 +46,6 @@ const bundle_files = [
   //"core/ajax",
   //"core/cutter",
   "core/emitter",
-  "core/gdpr",
   "core/hello",
   //"core/locales",
   //"core/power-mode",
