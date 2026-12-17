@@ -180,7 +180,9 @@ export default {
         manualChunks: (id) => {
           if(!DISTRIBUTION.shared_bundle) return;
 
-          if (bundle_files.some((file) => id.includes(file))) {
+          // match bundle_files against our sources, npm package names or vite helpers only,
+          // otherwise "utils/is" also matches node_modules/@sentry/core/build/esm/utils/is.js
+          if (bundle_files.some((file) => id.includes(`/src/js/${file}`) || id.includes(`/node_modules/${file}/`) || id.includes(`vite/${file}`))) {
             return "app-shared.bundle";
           }
           return null;

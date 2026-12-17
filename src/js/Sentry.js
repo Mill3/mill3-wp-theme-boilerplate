@@ -1,9 +1,8 @@
 import * as Sentry from "@sentry/browser";
-import { $ } from "@utils/dom";
 import * as Package from "../../package.json";
 
 // get Sentry DSN from meta stored in html-header.twig
-const el = $(`meta[name="sentry-dsn-js"]`);
+const el = document.querySelector(`meta[name="sentry-dsn-js"]`);
 const DATA = {};
 if (el) {
   DATA["SENTRY_DSN"] = el.getAttribute("value");
