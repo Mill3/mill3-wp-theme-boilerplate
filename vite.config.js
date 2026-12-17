@@ -125,17 +125,14 @@ const bundle_files = [
   //"utils/wp",
   //"utils/youtube-api",
 
-  "ui/gdpr",
   "ui/gform",
   //"ui/mouse-wheel-facebook",
   //"ui/mouse-wheel-vimeo",
   //"ui/mouse-wheel-youtube",
-  "ui/site-contact-panel",
   "ui/site-footer",
   "ui/site-header",
   "ui/site-nav",
-  "ui/site-super-menu",
-  "ui/site-video",
+  //"ui/site-video",
 
   "vendors/smooth-scroll-polyfill",
 
